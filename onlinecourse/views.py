@@ -112,7 +112,7 @@ def submit(request, course_id):
     selected_ids = extract_answers(request)
     submission.choices.set(Choice.objects.filter(id__in=selected_ids))
     return HttpResponseRedirect(
-        reverse(viewname='onlinecourse:exam_result', args=(course.id, submission.id)))
+        reverse(viewname='onlinecourse:show_exam_result', args=(course.id, submission.id)))
 
 
 # An example method to collect the selected choices from the exam form from the request object
