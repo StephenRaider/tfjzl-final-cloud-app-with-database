@@ -138,4 +138,5 @@ class Submission(models.Model):
     choices = models.ManyToManyField(Choice)
 
     def __str__(self):
-        return "Submission #" + str(self.id) + " by " +                self.enrollment.user.username + " for " +                self.enrollment.course.name
+        return "Submission #{} by {} for {}".format(
+            self.id, self.enrollment.user.username, self.enrollment.course.name)
